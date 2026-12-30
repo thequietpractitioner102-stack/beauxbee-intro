@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Atelier — BeauxBee</title>
+<meta name="description" content="Step into the BeauxBee atelier and turn each figure by hand.">
+<meta name="theme-color" content="#121215">
+<link rel="preload" href="cormorant-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:300;src:url(cormorant-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(cormorant-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:300;src:url(outfit-300.woff2) format("woff2");font-display:swap}
+:root{--o:min(31vh,318px);--room:#121215;--cream:#f8f5f0;--gold:#d9b877;--pale:#efdfc2;--moon:#f4ead6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%;background:var(--room)}
+body{min-height:100%;color:var(--cream);font:300 1rem/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden;
+ background:radial-gradient(60vmax 62vmax at 50% 46%,#202023 0,#1c1c1f 45%,var(--room) 100%) no-repeat var(--room)}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--moon);outline-offset:4px}
+.home{position:fixed;z-index:5;left:clamp(1.25rem,3vw,2.6rem);top:clamp(1rem,2.6vw,2rem);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;line-height:1.2;text-decoration:none;padding:.4rem 0}
+main{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;display:grid;place-items:center}
+
+/* The turntable */
+.stage{position:relative;height:min(88vh,900px);height:min(88svh,900px);aspect-ratio:2/3;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;z-index:2;margin-top:-3vh;mix-blend-mode:lighten}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:none}.stage:focus-visible .dial{filter:brightness(1.7) drop-shadow(0 0 5px #d9b877)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 4%,#000 95%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 4%,#000 95%,transparent);mask-composite:intersect;mix-blend-mode:lighten;transition:opacity .5s}
+.stage.swap canvas{opacity:0}
+.dial{position:absolute;left:50%;bottom:-3.5%;width:128%;transform:translateX(-50%);overflow:visible;pointer-events:none}
+
+/* The name stands either side of the figure */
+h1{position:absolute;inset:0;z-index:3;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:min(17vh,8.5rem,calc((50vw - var(--o) - 1.6rem)*.27));line-height:1;letter-spacing:-.02em}
+h1 span{position:absolute;top:15%}
+h1 .a{right:calc(50% + var(--o))}h1 .b{left:calc(50% + var(--o))}
+.role{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.25;color:var(--pale);margin-bottom:1.1rem}
+.stats,.story{position:absolute;z-index:3;top:calc(15% + min(9.6vw,20vh,10rem));width:min(23rem,calc(50vw - var(--o) - clamp(1.25rem,3vw,2.6rem)));transition:opacity .5s}
+.stats{left:calc(50% + var(--o) + .4em)}
+.story{right:calc(50% + var(--o) + .6em);max-height:calc(85% - min(9.6vw,20vh,10rem) - 5.5rem);overflow-y:auto}
+.story h2,.stats h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.25;color:var(--pale);margin-bottom:1.1rem}
+.story p{color:rgba(248,245,240,.86);line-height:1.65;margin-bottom:.9em}
+dl{display:grid;grid-template-columns:max-content 1fr;column-gap:1.3rem;font-size:.98rem;line-height:1.4}
+dt,dd{padding:.42rem 0;border-top:1px solid rgba(217,184,119,.2)}
+dt{color:var(--gold)}dd{display:flex;align-items:center;gap:.8rem}
+dd meter{flex:1;height:3px;appearance:none;-webkit-appearance:none;background:rgba(217,184,119,.2);border:0}
+dd meter::-webkit-meter-bar{background:rgba(217,184,119,.2);border:0;border-radius:0;height:3px}
+dd meter::-webkit-meter-optimum-value{background:var(--gold)}dd meter::-moz-meter-bar{background:var(--gold)}
+.hint{position:absolute;z-index:3;left:clamp(3.6rem,5.6vw,5.2rem);bottom:clamp(1.4rem,3.2vh,2.3rem);font-size:.95rem;color:rgba(248,245,240,.75)}
+
+/* Arches: lit ones hold a figure, dark ones are waiting for theirs */
+.arches{position:absolute;z-index:4;right:clamp(1.25rem,3vw,2.6rem);bottom:clamp(1rem,3vh,2rem);display:flex;align-items:flex-end;gap:1.2rem}
+.arches p{max-width:11rem;text-align:right;color:rgba(248,245,240,.75);font-size:.95rem;line-height:1.4}
+.arches ul{display:flex;gap:.55rem;list-style:none;overflow-x:auto;max-width:min(60vw,34rem);padding:6px}
+.arch{display:block;flex:none;width:46px;height:74px;border-radius:23px 23px 0 0;border:1px solid rgba(217,184,119,.38);background:linear-gradient(#0c0c0f,#17171a);overflow:hidden}
+button.arch{border-color:var(--gold);background:radial-gradient(circle at 50% 40%,#5b4a2b,#1b1a1c 75%)}
+button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(217,184,119,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(2.1);transform-origin:50% 8%;display:block}
+.motion{position:absolute;z-index:4;left:clamp(.6rem,2.4vw,2rem);bottom:clamp(.8rem,2.6vh,1.7rem);width:44px;height:44px;display:grid;place-items:center;opacity:.75}
+.motion:hover{opacity:1}.motion svg{width:16px;fill:var(--cream)}
+.motion .play,.held .motion .pause{display:none}.held .motion .play{display:block}
+
+/* Arrival: the moonlight from the intro draws back */
+.moonlight{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 44%,#fffaf0 0,var(--moon) 45%,#dcc9a3 100%);clip-path:circle(150vmax at 50% 44%);animation:draw 1.7s .15s cubic-bezier(.6,0,.15,1) forwards}
+@keyframes draw{to{clip-path:circle(0 at 50% 44%)}}
+
+@media(max-width:900px),(max-aspect-ratio:11/10){
+ main{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:4rem 1.25rem 2.5rem;text-align:center}
+ .stage{height:auto;width:min(100%,42vh);width:min(100%,42svh);margin:0 0 1.4rem}.dial{width:112%}
+ h1,h1 span,.stats,.story,.hint,.arches{position:static}
+ h1{font-size:clamp(2.7rem,13.5vw,6rem);white-space:nowrap}h1 .b::before{content:" "}
+ .hint{margin-top:.2rem}
+ .arches{margin-top:1.2rem;flex-direction:column;align-items:center;gap:.4rem}.arches p{text-align:center;max-width:none}
+ .arches ul{max-width:88vw}
+ .stats,.story{width:min(100%,30rem);max-height:none;margin-top:2.2rem;text-align:left}
+ .role{text-align:center}
+ .motion{position:fixed;left:auto;right:.7rem;top:.8rem;bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){.moonlight{display:none}.stage canvas{transition:none}}
+</style>
+</head>
+<body>
+<div class="moonlight" aria-hidden="true"></div>
+<a class="home" href="index.html" aria-label="BeauxBee, back to the entrance">BeauxBee</a>
+<main>
+  <h1 id="name" aria-live="polite"><span class="a"></span><span class="b"></span></h1>
+  <div class="stage" id="stage" tabindex="0" role="slider" aria-label="Turn the figure" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+    <svg class="dial" viewBox="-320 -62 640 124" aria-hidden="true"><g id="ticks"></g></svg>
+    <canvas id="figure" width="768" height="1152"></canvas>
+  </div>
+  <p class="hint">Drag to turn</p>
+  <div class="arches"><p id="soon"></p><ul id="arches"></ul></div>
+  <section class="stats" aria-label="Stats"><p class="role" id="role"></p><dl id="stats"></dl></section>
+  <section class="story" aria-label="Story"><h2>The story</h2><div id="story"></div></section>
+  <button type="button" class="motion" id="motion" aria-label="Stop turning"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
+</main>
+<script src="models.js"></script>
+<script>
+(() => {
+  const $=s=>document.querySelector(s), G=window.GALLERY, stage=$('#stage'), cv=$('#figure'), c=cv.getContext('2d');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, SPIN=360/16;
+  let fig, set=[], angle=0, speed=0, held=calm, dragging=false, lastX=0, shown=-1, last=0, token=0;
+
+  // Engraved dial under the figure; it turns exactly as far as he does
+  const NS='http://www.w3.org/2000/svg', ticks=$('#ticks'), marks=[];
+  for (const [rx,o] of [[300,.55],[262,.28]]) { const e=document.createElementNS(NS,'ellipse'); e.setAttribute('rx',rx); e.setAttribute('ry',rx*.18); e.setAttribute('fill','none'); e.setAttribute('stroke','#d9b877'); e.setAttribute('stroke-opacity',o); ticks.append(e); }
+  for (let i=0;i<72;i++){ const l=document.createElementNS(NS,'line'); l.setAttribute('stroke','#d9b877'); l.setAttribute('stroke-width',i%18?1.1:2.6); marks.push(l); ticks.append(l); }
+  function dial(){ marks.forEach((l,i)=>{ const a=(i*5+angle)*Math.PI/180, r=i%18===0?246:i%6?284:268, s=Math.sin(a), k=Math.cos(a); l.setAttribute('x1',s*300);l.setAttribute('y1',k*54);l.setAttribute('x2',s*r);l.setAttribute('y2',k*r*.18);l.setAttribute('stroke-opacity',(.22+.6*(k+1)/2).toFixed(2)); }); }
+
+  const src=(f,i)=>`models/${f.folder}/${String(i).padStart(3,'0')}.webp`;
+  function load(f){
+    const mine=++token, imgs=set=Array(f.frames).fill(null); shown=-1;
+    // coarse turn first, then fill in the frames between
+    const order=[]; for (const step of [16,8,4,2,1]) for (let i=0;i<f.frames;i+=step) if(!order.includes(i)) order.push(i);
+    const next=()=>{ if(mine!==token||!order.length)return; const i=order.shift(), im=new Image(); im.onload=()=>{ if(mine===token){ imgs[i]=im; shown=-1; stage.classList.remove('swap'); } next(); }; im.onerror=next; im.src=src(f,i); };
+    for (let n=0;n<6;n++) next();
+  }
+  function pick(i){
+    fig=G.figures[i]; angle=0; speed=0; stage.classList.add('swap');
+    $('#name .a').textContent=fig.first; $('#name .b').textContent=fig.last; $('#role').textContent=fig.role;
+    $('#stats').replaceChildren(...(fig.stats||[]).flatMap(([k,v])=>{ const t=document.createElement('dt'), d=document.createElement('dd'); t.textContent=k; if(typeof v==='number'){ const m=document.createElement('meter'); m.max=100; m.value=v; m.setAttribute('aria-hidden','true'); d.append(m,String(v)); } else d.textContent=v; return [t,d]; }));
+    $('#story').replaceChildren(...((fig.story&&fig.story.length)?fig.story:['Coming soon.']).map(x=>{ const e=document.createElement('p'); e.textContent=x; return e; }));
+    $('.story h2').textContent=fig.storyTitle||'The story';
+    stage.setAttribute('aria-label',`Turn ${fig.first} ${fig.last}`);
+    document.querySelectorAll('button.arch').forEach((b,n)=>b.setAttribute('aria-current',n===i)); load(fig);
+  }
+  function draw(){
+    const N=fig.frames, want=Math.round(((-angle%360+360)%360)/360*N)%N; let best=null;
+    for (let d=0;d<=N/2&&!best;d++) best=set[(want+d)%N]||set[(want-d+N)%N];
+    if (best && best!==shown){ shown=best; const k=Math.max(cv.width/best.naturalWidth,cv.height/best.naturalHeight), w=best.naturalWidth*k,h=best.naturalHeight*k; c.drawImage(best,(cv.width-w)/2,(cv.height-h)/2,w,h); }
+    dial();
+  }
+  function tick(now){
+    const dt=Math.min(.05,(now-last)/1000||0); last=now;
+    if(!dragging){ const rest=held?0:SPIN; speed+=(rest-speed)*(1-Math.exp(-dt*(Math.abs(speed)>60?2.2:1.4))); angle+=speed*dt; }
+    draw(); requestAnimationFrame(tick);
+  }
+  stage.addEventListener('pointerdown',e=>{ dragging=true; lastX=e.clientX; speed=0; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove',e=>{ if(!dragging)return; const d=(e.clientX-lastX)/stage.clientWidth*300; lastX=e.clientX; angle+=d; speed=speed*.6+d*60*.4; say(); });
+  const drop=()=>{ dragging=false; speed=Math.max(-540,Math.min(540,speed)); };
+  stage.addEventListener('pointerup',drop); stage.addEventListener('pointercancel',drop);
+  const say=()=>stage.setAttribute('aria-valuenow',Math.round((angle%360+360)%360)%360);
+  const hold=v=>{ held=v; document.body.classList.toggle('held',v); $('#motion').setAttribute('aria-label',v?'Start turning':'Stop turning'); };
+  stage.addEventListener('keydown',e=>{ const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key]; if(d){ e.preventDefault(); hold(true); speed=0; angle+=d; say(); } else if(e.key==='Home'){ e.preventDefault(); hold(true); angle=0; speed=0; say(); } });
+  $('#motion').addEventListener('click',()=>hold(!held));
+
+  G.figures.forEach((f,i)=>{ const li=document.createElement('li'), b=document.createElement('button'), im=new Image(); b.type='button'; b.className='arch'; b.setAttribute('aria-label',`${f.first} ${f.last}`); im.alt=''; im.src=src(f,0); b.append(im); b.onclick=()=>pick(i); li.append(b); $('#arches').append(li); });
+  for (let i=0;i<G.arriving;i++){ const li=document.createElement('li'); li.className='arch'; li.setAttribute('aria-hidden','true'); $('#arches').append(li); }
+  if (G.arriving) $('#soon').textContent='More models coming soon';
+  hold(calm); pick(0); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

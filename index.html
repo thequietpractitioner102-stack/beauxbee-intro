@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BeauxBee — Quiet Luxury, Celestial Precision</title>
+<meta name="description" content="BeauxBee. A sanctuary of quiet beauty where celestial order meets refined craft.">
+<meta name="theme-color" content="#070a12">
+<link rel="preload" href="cormorant-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:300;font-style:normal;src:url(cormorant-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(cormorant-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:300;src:url(outfit-300.woff2) format("woff2");font-display:swap}
+:root{--night:#070a12;--cream:#f8f5f0;--gold:#d9b877;--pale:#efdfc2;--moon:#f4ead6;--ink:#1b1a24}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--night);color:var(--cream);font-family:Outfit,system-ui,sans-serif;font-weight:300;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.scene{position:fixed;inset:0;overflow:hidden}
+.scene video,.scene img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none}
+.scene img{opacity:0;transition:opacity .8s}
+.still .scene img{opacity:1}
+.shade{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 3s;
+ background:linear-gradient(180deg,rgba(7,10,18,0) 38%,rgba(7,10,18,.54) 66%,rgba(7,10,18,.8) 100%)}
+.lit .shade{opacity:1}
+.curtain{position:fixed;inset:0;background:var(--night);pointer-events:none;transition:opacity 2.2s ease}
+.begun .curtain{opacity:0}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+main{position:fixed;inset:auto 0 0;z-index:2;text-align:center;padding:0 1.25rem max(4.6rem,calc(env(safe-area-inset-bottom) + 4rem));transition:opacity .6s,transform 1.2s cubic-bezier(.5,0,.2,1)}
+.rise{opacity:0;filter:blur(6px);transition:opacity 1.6s ease,filter 1.6s ease,letter-spacing 2.2s cubic-bezier(.2,.7,.2,1)}
+.rise.on{opacity:1;filter:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:min(20vw,25vh,13rem);line-height:.98;letter-spacing:-.02em;white-space:nowrap;margin:.04em 0 .06em}
+h1 span{display:inline-block;opacity:0;color:#fff3d6;filter:blur(10px);transform:translateY(.09em);transition:opacity .5s,filter .9s,transform 1.3s cubic-bezier(.2,.8,.2,1),color 2.4s .5s,text-shadow 2.6s .4s;text-shadow:0 0 .1em #ffd98a,0 0 .45em rgba(255,190,90,.95)}
+h1 span.on{opacity:1;filter:none;transform:none;color:var(--cream);text-shadow:0 0 .02em rgba(255,217,138,0),0 0 .5em rgba(255,200,110,.18)}
+.tagline{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,2.7vh + .5vw,2.05rem);line-height:1.25;color:var(--pale);text-wrap:balance}
+.sub{margin-top:.9rem;font-size:.74rem;line-height:1.9;text-transform:uppercase;letter-spacing:.24em;color:rgba(248,245,240,.82)}
+.sub i{font-style:normal;color:var(--gold);margin:0 .55em}
+.sub b{font-weight:300;white-space:nowrap}
+.cta{position:relative;display:inline-block;color:inherit;text-decoration:none;margin-top:1.7rem;padding:1.05rem 2.5rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.3em;text-indent:.3em;overflow:hidden;isolation:isolate;transition:opacity 1.2s,color .5s;opacity:0}
+.cta.on{opacity:1}
+.cta svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cta rect{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1)}
+.cta.on rect{stroke-dashoffset:0}
+.cta::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:110%;aspect-ratio:1;border-radius:50%;background:var(--moon);transform:translate(-50%,-50%) scale(0);transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+@media(hover:hover){.cta:hover{color:var(--ink)}.cta:hover::before{transform:translate(-50%,-50%) scale(1)}}
+:focus-visible{outline:2px solid var(--moon);outline-offset:5px}
+.hive{position:fixed;z-index:2;bottom:max(1.5rem,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:.66rem;text-transform:uppercase;letter-spacing:.3em;text-indent:.3em;color:rgba(248,245,240,.72);pointer-events:none}
+.hive i{font-style:normal;color:var(--gold);margin:0 .9em}
+.motion{position:fixed;z-index:4;left:1rem;bottom:.7rem;width:44px;height:44px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 1s}
+.motion.on{opacity:.65;pointer-events:auto}.motion:hover,.motion:focus-visible{opacity:1}
+.motion svg{width:16px;height:16px;fill:var(--cream)}
+.motion .play,.paused .motion .pause{display:none}.paused .motion .play{display:block}
+
+/* Moonlight fills the screen, then the atelier opens */
+.moonlight{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),#fffaf0 0,var(--moon) 45%,#dcc9a3 100%);clip-path:circle(0 at var(--mx,50%) var(--my,40%));transition:clip-path .95s cubic-bezier(.6,0,.15,1)}
+.moonlight.open{clip-path:circle(150vmax at var(--mx,50%) var(--my,40%))}
+.inside main,.inside .hive{opacity:0}
+
+@media(max-width:600px){.sub .s1{display:none}.sub b:first-child{display:block}.hive span{display:block;line-height:1.9}.hive i{display:none}main{padding-bottom:max(5.6rem,calc(env(safe-area-inset-bottom) + 5rem))}.cta{padding-inline:1.8rem}}
+@media(max-height:480px){.sub,.hive{display:none}h1{font-size:min(20vw,27vh)}main{padding-bottom:1rem}.cta{margin-top:.7rem;padding-block:.75rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<noscript><style>.curtain{display:none}.shade,.rise,h1 span,.cta{opacity:1!important;filter:none!important}.motion{display:none}.scene video{width:100%;height:100%;object-fit:cover}</style></noscript>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <video id="film" muted playsinline preload="auto" poster="poster.jpg" width="1248" height="704"><source src="beauxbee-hero.mp4" type="video/mp4"></video>
+  <img id="still" src="night-sky.jpg" alt="" width="1248" height="704">
+</div>
+<div class="shade"></div><div class="curtain"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <h1 id="name" aria-label="BeauxBee">BeauxBee</h1>
+  <p class="tagline rise">Where celestial order meets refined craft.</p>
+  <p class="sub rise"><b>A sanctuary of precision</b><i class="s1" aria-hidden="true">✦</i><b>beauty<i aria-hidden="true">✦</i>stillness</b></p>
+  <a class="cta" id="enter" href="home.html"><svg aria-hidden="true"><rect width="100%" height="100%" pathLength="100"/></svg>Enter the Atelier</a>
+</main>
+<p class="hive rise"><span>Est. in Quiet Luxury</span><i aria-hidden="true">✦</i><span>The Hive Awaits</span></p>
+<button type="button" class="motion" id="motion" aria-label="Pause animation"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
+
+<div class="moonlight" id="moonlight" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), root = document.documentElement;
+  const film = $('#film'), still = $('#still'), cv = $('#sky'), g = cv.getContext('2d');
+  const name = $('#name'), enter = $('#enter'), light = $('#moonlight'), motion = $('#motion');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RATE = .9, VW = 1248, VH = 704;
+  // Where the moon sits in the footage: [seconds, x, y], as fractions of the frame
+  const TRACK = [[0,.51,.23],[1.17,.51,.235],[2.33,.482,.247],[3.5,.452,.27],[4.67,.411,.307],[5.9,.377,.336]];
+  const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v)), mix = (a,b,k) => a+(b-a)*k;
+  const ease = k => { k = clamp(k); return k*k*(3-2*k); };
+
+  name.innerHTML = [...'BeauxBee'].map(c => `<span aria-hidden="true">${c}</span>`).join('');
+  const letters = [...name.children];
+
+  let W,H,dpr, t=0, last=0, t0=null, over=false, paused=false, zoom=0, zoomTo=0, raf=0;
+  let px=0, py=0, tx=0, ty=0, box={s:1,x:0,y:0}, moon={x:0,y:0,r:0};
+  const size = () => { dpr=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; };
+  size(); addEventListener('resize', () => { size(); if (paused||calm) draw(0); });
+  if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { tx=e.clientX/W-.5; ty=e.clientY/H-.5; });
+
+  function moonAt(s){ let i=1; while(i<TRACK.length-1 && s>TRACK[i][0]) i++; const a=TRACK[i-1], b=TRACK[i], k=clamp((s-a[0])/(b[0]-a[0])); return [mix(a[1],b[1],k),mix(a[2],b[2],k)]; }
+
+  function place(){
+    const [mx,my] = moonAt(over ? 9 : film.currentTime);
+    const breath = over && !calm ? .5-.5*Math.cos((t-overAt)*.22) : 0;
+    const s = Math.max(W/VW,H/VH)*(1.025+breath*.03)*(1+zoom*2.4), w=VW*s, h=VH*s;
+    // narrow screens follow the moon; the frame never uncovers an edge
+    let x = W/2-mx*w - px*14, y = (H-h)*.3 - py*10;
+    if (zoom) { x = mix(x, W/2-mx*w, zoom); y = mix(y, H*.42-my*h, zoom); }
+    x=clamp(x,W-w,0); y=clamp(y,H-h,0);
+    box={s,x,y}; moon={x:x+mx*w,y:y+my*h,r:.066*w};
+    film.style.transform = still.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  }
+  const at = (u,v) => [box.x+u*VW*box.s, box.y+v*VH*box.s];
+
+  // soft light sprite, reused for every glow
+  const glow = document.createElement('canvas'); glow.width=glow.height=64;
+  { const c=glow.getContext('2d'), r=c.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,'rgba(255,244,214,1)'); r.addColorStop(.18,'rgba(255,214,132,.75)'); r.addColorStop(.5,'rgba(255,176,72,.18)'); r.addColorStop(1,'rgba(255,160,50,0)'); c.fillStyle=r; c.fillRect(0,0,64,64); }
+  const spot = (x,y,r,a) => { if(a<=0)return; g.globalAlpha=Math.min(1,a); g.drawImage(glow,x-r,y-r,r*2,r*2); };
+
+  const rnd = (a,b) => a+Math.random()*(b-a);
+  const stars = Array.from({length:70},() => ({u:rnd(.13,.8),v:rnd(.01,.4),p:rnd(0,6.3),f:rnd(.5,1.7),r:rnd(1.2,3.4)}));
+  const glints = Array.from({length:34},() => ({u:rnd(-.045,.045),v:rnd(.77,.96),p:rnd(0,6.3),f:rnd(.8,2.2)}));
+  const pollen = Array.from({length:innerWidth<600?16:30},() => ({x:Math.random(),y:Math.random(),p:rnd(0,6.3),v:rnd(.006,.018),r:rnd(2,6)}));
+  let dust=[], bee={x:0,y:0,on:false}, overAt=0;
+
+  // The bee: leaves the moon, circles it, writes the name, goes home
+  const OUT=1.5, DIVE=3.3, WRITE=4.2, DONE=5.7, HOME=7;
+  const orbit = s => { const a=s*1.15-1.2; return [moon.x+Math.cos(a)*moon.r*2.05, moon.y+Math.sin(a)*moon.r*.62 + Math.cos(a)*moon.r*.35]; };
+  function line(k){ const a=letters[0].getBoundingClientRect(), b=letters[7].getBoundingClientRect(); return [mix(a.left-14,b.right+14,k), a.top+a.height*(.5-Math.sin(k*Math.PI*4)*.13)]; }
+  const curve = (a,b,c,k) => [0,1].map(i => (1-k)*(1-k)*a[i]+2*k*(1-k)*b[i]+k*k*c[i]);
+  function beeAt(s){
+    const o=orbit(s);
+    if (s<DIVE){ const k=ease((s-OUT)/.9); return [mix(moon.x,o[0],k),mix(moon.y,o[1],k)]; }
+    if (s<WRITE){ const e=line(0); return curve(orbit(DIVE),[Math.min(e[0],moon.x-moon.r*3),mix(moon.y,e[1],.55)],e,ease((s-DIVE)/(WRITE-DIVE))); }
+    if (s<DONE) return line((s-WRITE)/(DONE-WRITE));
+    if (s<HOME){ const e=line(1); return curve(e,[e[0]+W*.05,mix(moon.y,e[1],.4)],orbit(HOME),ease((s-DONE)/(HOME-DONE))); }
+    return o;
+  }
+  function drawBee(x,y,dir,s){
+    const z=clamp(H/760,.75,1.25)*(1+zoom);
+    spot(x,y,34*z,.75+.15*Math.sin(s*5));
+    g.save(); g.globalAlpha=1; g.translate(x,y); g.scale(dir*z,z); g.rotate(-.15);
+    const f=.55+.45*Math.abs(Math.sin(s*34));
+    g.fillStyle='rgba(255,250,232,.8)';
+    for (const [a,l] of [[-1.05,8],[-1.75,6.5]]) { g.save(); g.translate(0,-2); g.rotate(a); g.beginPath(); g.ellipse(l*.72,0,l*.75,2.9*f,0,0,7); g.fill(); g.restore(); }
+    g.beginPath(); g.ellipse(0,0,6.4,3.8,0,0,7); g.fillStyle='#ffce6b'; g.fill(); g.clip();
+    g.fillStyle='#4a2c0c'; g.fillRect(-3.6,-5,1.7,10); g.fillRect(-.3,-5,1.7,10); g.fillRect(3.4,-5,4,10);
+    g.restore();
+  }
+
+  function draw(dt){
+    px+=(tx-px)*.04; py+=(ty-py)*.04; zoom+=(zoomTo-zoom)*(1-Math.exp(-dt*3.2)); if(zoom<.002&&!zoomTo)zoom=0;
+    place();
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); g.globalCompositeOperation='lighter';
+    const live = over ? ease((t-overAt)/2.5) : 0;
+    spot(moon.x,moon.y,moon.r*3.4,(.16+.07*Math.sin(t*.8))*ease((t-.5)/2));
+    if (live||calm) { const l=calm?1:live;
+      for (const s of stars){ const [x,y]=at(s.u,s.v); if(Math.hypot(x-moon.x,y-moon.y)<moon.r*2.2)continue; spot(x,y,s.r*1.8,l*Math.pow(.5+.5*Math.sin(t*s.f+s.p),3)*.9); }
+      for (const s of glints){ const [x,y]=at(.377+s.u,s.v), a=l*Math.pow(.5+.5*Math.sin(t*s.f+s.p),4)*.4; if(a>.02){ g.globalAlpha=a; g.drawImage(glow,x-16,y-2,32,4); } }
+    }
+    const pa=ease((t-1)/3);
+    for (const p of pollen){ p.y-=p.v*dt; if(p.y<-.03){p.y=1.03;p.x=Math.random();} spot((p.x+Math.sin(t*.35+p.p)*.02-px*.03)*W,(p.y-py*.02)*H,p.r,pa*(.22+.2*Math.sin(t*1.3+p.p))); }
+    if (!calm && t>OUT) {
+      const [x,y]=beeAt(t), ox=bee.on?bee.x:x, oy=bee.on?bee.y:y, d=Math.hypot(x-ox,y-oy);
+      if (Math.abs(x-ox)>.15) bee.dir=x>ox?1:-1;
+      if (dt) for (let i=0,n=Math.min(14,Math.ceil(d/5));i<n;i++){ const k=i/n; dust.push({x:mix(ox,x,k)+rnd(-2,2),y:mix(oy,y,k)+rnd(-2,2),vx:rnd(-7,7),vy:rnd(-3,14),a:1,l:rnd(.7,1.9),r:rnd(1.5,5)}); }
+      Object.assign(bee,{x,y,on:true});
+      dust=dust.filter(p=>(p.a-=dt/p.l)>0); if(dust.length>700)dust.splice(0,dust.length-700);
+      for (const p of dust){ p.x+=p.vx*dt; p.y+=p.vy*dt; spot(p.x,p.y,p.r,p.a*.85); }
+      g.globalCompositeOperation='source-over';
+      if (zoom<.6) drawBee(x,y,bee.dir||1,t);
+      if (t>=WRITE) letters.forEach(l => { if(!l.classList.contains('on')){ const r=l.getBoundingClientRect(); if(t>=DONE||x>r.left+r.width*.35) l.classList.add('on'); } });
+    }
+    g.globalAlpha=1;
+  }
+
+  const cues=[[3,()=>root.classList.add('lit')],[5.7,on('.tagline')],[6.3,on('.sub')],[6.8,on('.cta')],[7.5,on('.hive')],[7.5,on('.motion')]];
+  function on(s){ return () => $(s).classList.add('on'); }
+  function settle(){ if(!over){ over=true; overAt=t; root.classList.add('still'); } }
+  function tick(now){
+    raf=requestAnimationFrame(tick);
+    const dt=Math.min(.05,(now-last)/1000||0); last=now;
+    if (t0===null) { place(); return; }
+    t+=dt;
+    while (cues.length && t>=cues[0][0]) cues.shift()[1]();
+    if (!over && (film.ended || t>8.5)) settle();
+    draw(dt);
+  }
+  function begin(){ if(t0!==null) return; t0=1; root.classList.add('begun'); }
+  function skip(){ if(t<HOME && !calm){ begin(); t=HOME; film.pause(); settle(); letters.forEach(l=>l.classList.add('on')); } }
+
+  if (calm) { over=true; root.classList.add('begun','still','lit'); letters.forEach(l=>l.classList.add('on')); cues.slice(0,-1).forEach(c=>c[1]()); cues.length=0; t=HOME; draw(0); }
+  else {
+    film.defaultPlaybackRate=film.playbackRate=RATE;
+    film.addEventListener('playing',begin,{once:true});
+    const p=film.play(); if(p) p.catch(()=>{ settle(); begin(); });
+    // slow connection or blocked video: open on the finished sky instead of waiting
+    setTimeout(()=>{ if(t0===null){ film.pause(); settle(); begin(); } },5000);
+    raf=requestAnimationFrame(tick);
+    addEventListener('pointerdown',e=>{ if(!e.target.closest('button,a')) skip(); });
+    addEventListener('keydown',e=>{ if(['Escape','Enter',' ','Tab'].includes(e.key)) skip(); });
+  }
+
+  motion.addEventListener('click',()=>{ paused=!paused; root.classList.toggle('paused',paused); motion.setAttribute('aria-label',paused?'Play animation':'Pause animation'); if(paused) cancelAnimationFrame(raf); else { last=performance.now(); raf=requestAnimationFrame(tick); } });
+
+  // Enter: fall into the moon
+  enter.addEventListener('click',e=>{
+    if (calm||paused||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    e.preventDefault(); root.classList.add('inside'); zoomTo=1;
+    setTimeout(()=>{ light.style.setProperty('--mx',moon.x+'px'); light.style.setProperty('--my',moon.y+'px'); light.classList.add('open'); },600);
+    setTimeout(()=>{ location.href=enter.href; },1500);
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted){ root.classList.remove('inside'); light.classList.remove('open'); zoom=zoomTo=0; } });
+})();
+</script>
+</body>
+</html>
