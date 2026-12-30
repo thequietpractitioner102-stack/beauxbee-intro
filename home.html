@@ -35,14 +35,24 @@ main{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidd
 h1{position:absolute;inset:0;z-index:3;pointer-events:none;font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:min(17vh,8.5rem,calc((50vw - var(--o) - 1.6rem)*.27));line-height:1;letter-spacing:-.02em}
 h1 span{position:absolute;top:15%}
 h1 .a{right:calc(50% + var(--o))}h1 .b{left:calc(50% + var(--o))}
-.role{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.25;color:var(--pale);margin-bottom:1.1rem}
+.role{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.25;color:var(--pale);margin-bottom:.5rem}
 .stats,.story{position:absolute;z-index:3;top:calc(15% + min(9.6vw,20vh,10rem));width:min(23rem,calc(50vw - var(--o) - clamp(1.25rem,3vw,2.6rem)));transition:opacity .5s}
 .stats{left:calc(50% + var(--o) + .4em)}
-.story{right:calc(50% + var(--o) + .6em);max-height:calc(85% - min(9.6vw,20vh,10rem) - 5.5rem);overflow-y:auto}
-.story h2,.stats h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.25;color:var(--pale);margin-bottom:1.1rem}
-.story p{color:rgba(248,245,240,.86);line-height:1.65;margin-bottom:.9em}
+.story{right:calc(50% + var(--o) + .6em)}
+.pane{max-height:calc(100vh - 15vh - min(9.6vw,20vh,10rem) - 9rem);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(217,184,119,.4) transparent}
+@media(min-width:901px) and (min-aspect-ratio:11/10){.pane{padding-bottom:26px;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}}
+.stats .pane{max-height:calc(100vh - 15vh - min(9.6vw,20vh,10rem) - 13.6rem)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-bottom:.9rem}
+.tabs button{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.3;padding:.15rem 0 .2rem;color:rgba(239,223,194,.62);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.tabs button:hover{color:var(--pale)}.tabs button[aria-selected=true]{color:var(--pale);border-color:var(--gold)}
+.pane .quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.45rem;line-height:1.3;color:var(--cream);margin-bottom:.7em}
+.pane ul{list-style:none;line-height:1.45}.pane li{padding:.3rem 0;border-top:1px solid rgba(217,184,119,.2)}
+.pane li:first-child{border-top:0}
+.pane.creed li{border:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;line-height:1.2;padding:.16rem 0}
+.pane h3{font-weight:300;font-size:.98rem;color:var(--gold);margin-bottom:.5rem}
+.pane p{color:rgba(248,245,240,.86);line-height:1.65;margin-bottom:.9em}
 dl{display:grid;grid-template-columns:max-content 1fr;column-gap:1.3rem;font-size:.98rem;line-height:1.4}
-dt,dd{padding:.42rem 0;border-top:1px solid rgba(217,184,119,.2)}
+dt,dd{padding:.3rem 0;border-top:1px solid rgba(217,184,119,.2)}
 dt{color:var(--gold)}dd{display:flex;align-items:center;gap:.8rem}
 dd meter{flex:1;height:3px;appearance:none;-webkit-appearance:none;background:rgba(217,184,119,.2);border:0}
 dd meter::-webkit-meter-bar{background:rgba(217,184,119,.2);border:0;border-radius:0;height:3px}
@@ -73,7 +83,8 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
  .hint{margin-top:.2rem}
  .arches{margin-top:1.2rem;flex-direction:column;align-items:center;gap:.4rem}.arches p{text-align:center;max-width:none}
  .arches ul{max-width:88vw}
- .stats,.story{width:min(100%,30rem);max-height:none;margin-top:2.2rem;text-align:left}
+ .pane,.stats .pane{max-height:none}.stats .tabs,.story .tabs{justify-content:center}
+ .stats,.story{width:min(100%,30rem);margin-top:2.2rem;text-align:left}
  .role{text-align:center}
  .motion{position:fixed;left:auto;right:.7rem;top:.8rem;bottom:auto}
 }
@@ -91,8 +102,8 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
   </div>
   <p class="hint">Drag to turn</p>
   <div class="arches"><p id="soon"></p><ul id="arches"></ul></div>
-  <section class="stats" aria-label="Stats"><p class="role" id="role"></p><dl id="stats"></dl></section>
-  <section class="story" aria-label="Story"><h2>The story</h2><div id="story"></div></section>
+  <section class="stats" aria-label="Stats"><p class="role" id="role"></p><div id="facts"></div></section>
+  <section class="story" aria-label="Story"><div id="tale"></div></section>
   <button type="button" class="motion" id="motion" aria-label="Stop turning"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
 </main>
 <script src="models.js"></script>
@@ -116,12 +127,23 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
     const next=()=>{ if(mine!==token||!order.length)return; const i=order.shift(), im=new Image(); im.onload=()=>{ if(mine===token){ imgs[i]=im; shown=-1; stage.classList.remove('swap'); } next(); }; im.onerror=next; im.src=src(f,i); };
     for (let n=0;n<6;n++) next();
   }
+  const el=(t,x,c)=>{ const e=document.createElement(t); if(x!=null)e.textContent=x; if(c)e.className=c; return e; };
+  const pane=(kids,c)=>{ const d=el('div',null,'pane '+(c||'')); d.append(...kids); return d; };
+  const prose=(a,q)=>a&&a.length?pane([...(q?[el('p','“'+q+'”','quote')]:[]),...a.map(x=>el('p',x))]):null;
+  const list=(a,title,c)=>{ if(!a||!a.length)return null; const u=el('ul'); u.append(...a.map(x=>el('li',x))); return pane([...(title?[el('h3',title)]:[]),u],c); };
+  const facts=a=>{ if(!a||!a.length)return null; const d=el('dl'); a.forEach(([k,v])=>{ const y=el('dd',typeof v==='number'?null:v); if(typeof v==='number'){ const m=el('meter'); m.max=100; m.value=v; m.setAttribute('aria-hidden','true'); y.append(m,String(v)); } d.append(el('dt',k),y); }); return pane([d]); };
+  function tabs(where,all){
+    const box=$(where), id=where.slice(1), some=all.filter(x=>x[1]), bar=el('div',null,'tabs'); bar.setAttribute('role','tablist');
+    const show=n=>some.forEach(([,p],m)=>{ const b=bar.children[m]; b.setAttribute('aria-selected',m===n); b.tabIndex=m===n?0:-1; p.hidden=m!==n; });
+    some.forEach(([name,p],n)=>{ const b=el('button',name); b.type='button'; b.id=id+'-t'+n; p.id=id+'-p'+n; p.tabIndex=0; b.setAttribute('role','tab'); b.setAttribute('aria-controls',p.id); p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby',b.id); b.onclick=()=>show(n);
+      b.onkeydown=e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){ const m=(n+d+some.length)%some.length; show(m); bar.children[m].focus(); } }; bar.append(b); });
+    box.replaceChildren(bar,...some.map(x=>x[1])); if(some.length)show(0);
+  }
   function pick(i){
     fig=G.figures[i]; angle=0; speed=0; stage.classList.add('swap');
     $('#name .a').textContent=fig.first; $('#name .b').textContent=fig.last; $('#role').textContent=fig.role;
-    $('#stats').replaceChildren(...(fig.stats||[]).flatMap(([k,v])=>{ const t=document.createElement('dt'), d=document.createElement('dd'); t.textContent=k; if(typeof v==='number'){ const m=document.createElement('meter'); m.max=100; m.value=v; m.setAttribute('aria-hidden','true'); d.append(m,String(v)); } else d.textContent=v; return [t,d]; }));
-    $('#story').replaceChildren(...((fig.story&&fig.story.length)?fig.story:['Coming soon.']).map(x=>{ const e=document.createElement('p'); e.textContent=x; return e; }));
-    $('.story h2').textContent=fig.storyTitle||'The story';
+    tabs('#facts',[['Profile',facts(fig.stats)],['Strengths',list(fig.strengths)],['Weaknesses',list(fig.weaknesses)]]);
+    tabs('#tale',[['Story',prose(fig.story&&fig.story.length?fig.story:['Coming soon.'],fig.quote)],['Purpose',prose(fig.purpose)],['Creed',list(fig.creed,fig.creedTitle,'creed')]]);
     stage.setAttribute('aria-label',`Turn ${fig.first} ${fig.last}`);
     document.querySelectorAll('button.arch').forEach((b,n)=>b.setAttribute('aria-current',n===i)); load(fig);
   }
