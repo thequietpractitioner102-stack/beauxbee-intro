@@ -217,7 +217,7 @@ window.GALLERY = {
     },
     {
       folder: "kaien", frames: 96, scale: 1.2, lower: 12.5,
-      thumb: "transform:scale(3.6);transform-origin:49% 25%;filter:brightness(1.35)",
+      thumb: "transform:scale(3.6);transform-origin:49% 31.5%;filter:brightness(1.35)",
       first: "Kaien", last: "Drake", role: "The Shadow Warden",
       quote: "Strength protects what matters.",
       story: [
