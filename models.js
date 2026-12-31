@@ -216,6 +216,36 @@ window.GALLERY = {
       weaknesses: ["Prone to melancholy", "Withdraws when overwhelmed", "Perfectionistic tendencies", "Emotionally guarded", "Slow to forgive betrayal", "May isolate himself", "Difficulty delegating", "Neglects personal rest"]
     },
     {
+      folder: "kaien", frames: 96, scale: 1.2, lower: 12.5,
+      thumb: "transform:scale(3.6);transform-origin:49% 25%;filter:brightness(1.35)",
+      first: "Kaien", last: "Drake", role: "The Shadow Warden",
+      quote: "Strength protects what matters.",
+      story: [
+        "Kaien Drake is a powerful warden and crisis operator who stands at the threshold between order and chaos.",
+        "Combining immense physical strength, tactical precision, and unwavering loyalty, he protects key people, assets, and realms from threats seen and unseen."
+      ],
+      purpose: [
+        "Protect key people, assets, and realms, maintain operational readiness, and neutralize threats with discipline, strength, and precision.",
+        "Kaien Drake represents strength, protection, and disciplined force: a steadfast guardian who endures before others so they can be safe."
+      ],
+      titles: ["Elite Enforcer", "Realm Protector", "Crisis Operator", "Tactical Commander", "Strength Exemplar", "Boundary Keeper"],
+      stats: [
+        ["Born", "November 3, 1991 (35), Scorpio"],
+        ["Height", "6′3″ / 191 cm"],
+        ["Weight", "240 lb / 109 kg, 8–12% body fat"],
+        ["Build", "Powerful, muscular"],
+        ["Heritage", "North European, mixed"],
+        ["Faction", "Shadow Wardens"],
+        ["Class", "Warden, Operative"],
+        ["Alignment", "Lawful neutral"],
+        ["Domain", "Protection, security, enforcement, stability"],
+        ["Voice", "Low, direct, controlled, authoritative"],
+        ["Carries", "Tactical Harness, Wrist Wraps, Thigh Straps, Combat Boots, Warden Emblem"]
+      ],
+      strengths: ["Exceptional physical power", "Tactical and situational awareness", "High pain tolerance", "Discipline and focus", "Rapid threat assessment", "Protective instinct", "Reliability under pressure", "Fierce loyalty"],
+      weaknesses: ["Overprotective tendencies", "Difficulty letting go of control", "Suppresses vulnerability", "Prone to work overload", "Slow to trust new people", "May use intimidation", "Risk of emotional isolation", "Tension between duty and desire"]
+    },
+    {
       // Working title: no dossier yet. Add role, quote, story and stats when they are ready.
       folder: "peacock", frames: 96,
       first: "Peacock", last: "Dancer", role: "",

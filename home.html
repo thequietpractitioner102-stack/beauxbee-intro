@@ -67,7 +67,7 @@ dd meter::-webkit-meter-optimum-value{background:var(--gold)}dd meter::-moz-mete
 /* Arches: lit ones hold a figure, dark ones are waiting for theirs */
 .arches{position:absolute;z-index:4;right:clamp(1.25rem,3vw,2.6rem);bottom:clamp(1rem,3vh,2rem);display:flex;align-items:flex-end;gap:1.2rem}
 .arches p{max-width:11rem;text-align:right;color:rgba(248,245,240,.75);font-size:.95rem;line-height:1.4}
-.arches ul{display:flex;gap:.55rem;list-style:none;overflow-x:auto;max-width:min(60vw,34rem);padding:6px}
+.arches ul{display:flex;gap:.55rem;list-style:none;overflow-x:auto;max-width:min(60vw,46rem);padding:6px}
 .arch{display:block;flex:none;width:46px;height:74px;border-radius:23px 23px 0 0;border:1px solid rgba(217,184,119,.38);background:linear-gradient(#0c0c0f,#17171a);overflow:hidden}
 button.arch{border-color:var(--gold);background:radial-gradient(circle at 50% 40%,#5b4a2b,#1b1a1c 75%)}
 button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(217,184,119,.45)}
@@ -113,7 +113,7 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
   <section class="story" aria-label="Story"><div id="tale"></div></section>
   <button type="button" class="motion" id="motion" aria-label="Stop turning"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
 </main>
-<script src="models.js?v=9"></script>
+<script src="models.js?v=10"></script>
 <script>
 (() => {
   const $=s=>document.querySelector(s), G=window.GALLERY, stage=$('#stage'), cv=$('#figure'), c=cv.getContext('2d');
