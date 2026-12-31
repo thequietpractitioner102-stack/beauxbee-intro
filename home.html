@@ -29,6 +29,10 @@ main{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidd
  -webkit-mask:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 4%,#000 95%,transparent);-webkit-mask-composite:source-in;
  mask:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 4%,#000 95%,transparent);mask-composite:intersect;mix-blend-mode:lighten;transition:opacity .5s}
 .stage.swap canvas{opacity:0}
+.stage.bust canvas{inset:auto auto 9% -2%;width:104%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 74%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 74%,transparent 99%);mask-composite:intersect}
+.stage.still{cursor:default;mix-blend-mode:normal}
+.stage.still canvas{inset:5% 9% 6%;width:82%;height:89%;border:1px solid var(--gold);border-radius:50% 50% 0 0/34% 34% 0 0;-webkit-mask:none;mask:none;mix-blend-mode:normal;object-fit:cover;object-position:50% 20%;box-shadow:0 0 70px rgba(217,184,119,.16)}
+.stage.still .dial{display:none}.resting .motion{visibility:hidden}
 .dial{position:absolute;left:50%;bottom:-3.5%;width:128%;transform:translateX(-50%);overflow:visible;pointer-events:none}
 
 /* The name stands either side of the figure */
@@ -77,7 +81,7 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
 
 @media(max-width:900px),(max-aspect-ratio:11/10){
  main{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:4rem 1.25rem 2.5rem;text-align:center}
- .stage{height:auto;width:min(100%,42vh);width:min(100%,42svh);margin:0 0 1.4rem}.dial{width:112%}
+ .stage{height:auto;width:min(100%,42vh);width:min(100%,42svh);margin:0 0 1.4rem}.dial{width:112%}.stage.bust{aspect-ratio:1/.86;width:min(100%,56vh)}
  h1,h1 span,.stats,.story,.hint,.arches{position:static}
  h1{font-size:clamp(2.7rem,13.5vw,6rem);white-space:nowrap}h1 .b::before{content:" "}
  .hint{margin-top:.2rem}
@@ -100,13 +104,13 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
     <svg class="dial" viewBox="-320 -62 640 124" aria-hidden="true"><g id="ticks"></g></svg>
     <canvas id="figure" width="768" height="1152"></canvas>
   </div>
-  <p class="hint">Drag to turn</p>
+  <p class="hint" id="hint">Drag to turn</p>
   <div class="arches"><p id="soon"></p><ul id="arches"></ul></div>
   <section class="stats" aria-label="Stats"><p class="role" id="role"></p><div id="facts"></div></section>
   <section class="story" aria-label="Story"><div id="tale"></div></section>
   <button type="button" class="motion" id="motion" aria-label="Stop turning"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
 </main>
-<script src="models.js"></script>
+<script src="models.js?v=4"></script>
 <script>
 (() => {
   const $=s=>document.querySelector(s), G=window.GALLERY, stage=$('#stage'), cv=$('#figure'), c=cv.getContext('2d');
@@ -140,11 +144,12 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
     box.replaceChildren(bar,...some.map(x=>x[1])); if(some.length)show(0);
   }
   function pick(i){
-    fig=G.figures[i]; angle=0; speed=0; stage.classList.add('swap');
+    fig=G.figures[i]; angle=0; speed=0; stage.classList.toggle('still',!!fig.still); stage.classList.toggle('bust',!!fig.bust); cv.height=fig.bust?470:1152; document.body.classList.toggle('resting',!!fig.still); stage.tabIndex=fig.still?-1:0;
+    stage.setAttribute('role',fig.still?'img':'slider'); $('#hint').textContent=fig.still?'Turntable coming soon':'Drag to turn'; stage.classList.add('swap');
     $('#name .a').textContent=fig.first; $('#name .b').textContent=fig.last; $('#role').textContent=fig.role;
     tabs('#facts',[['Profile',facts(fig.stats)],['Strengths',list(fig.strengths)],['Weaknesses',list(fig.weaknesses)]]);
-    tabs('#tale',[['Story',prose(fig.story&&fig.story.length?fig.story:['Coming soon.'],fig.quote)],['Purpose',prose(fig.purpose)],['Creed',list(fig.creed,fig.creedTitle,'creed')]]);
-    stage.setAttribute('aria-label',`Turn ${fig.first} ${fig.last}`);
+    tabs('#tale',[['Story',prose(fig.story&&fig.story.length?fig.story:['Coming soon.'],fig.quote)],['Purpose',prose(fig.purpose)],['Creed',list(fig.creed,fig.creedTitle,'creed')],['Titles',list(fig.titles,null,'creed')]]);
+    stage.setAttribute('aria-label',(fig.still?'Portrait of ':'Turn ')+fig.first+' '+fig.last);
     document.querySelectorAll('button.arch').forEach((b,n)=>b.setAttribute('aria-current',n===i)); load(fig);
   }
   function draw(){
@@ -167,7 +172,7 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
   stage.addEventListener('keydown',e=>{ const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key]; if(d){ e.preventDefault(); hold(true); speed=0; angle+=d; say(); } else if(e.key==='Home'){ e.preventDefault(); hold(true); angle=0; speed=0; say(); } });
   $('#motion').addEventListener('click',()=>hold(!held));
 
-  G.figures.forEach((f,i)=>{ const li=document.createElement('li'), b=document.createElement('button'), im=new Image(); b.type='button'; b.className='arch'; b.setAttribute('aria-label',`${f.first} ${f.last}`); im.alt=''; im.src=src(f,0); b.append(im); b.onclick=()=>pick(i); li.append(b); $('#arches').append(li); });
+  G.figures.forEach((f,i)=>{ const li=document.createElement('li'), b=document.createElement('button'), im=new Image(); b.type='button'; b.className='arch'; b.setAttribute('aria-label',`${f.first} ${f.last}`); im.alt=''; im.src=src(f,0); if(f.still||f.bust)im.style.cssText='transform:none;object-position:'+(f.bust?'56%':'60%')+' 0'; b.append(im); b.onclick=()=>pick(i); li.append(b); $('#arches').append(li); });
   for (let i=0;i<G.arriving;i++){ const li=document.createElement('li'); li.className='arch'; li.setAttribute('aria-hidden','true'); $('#arches').append(li); }
   if (G.arriving) $('#soon').textContent='More models coming soon';
   hold(calm); pick(0); requestAnimationFrame(tick);

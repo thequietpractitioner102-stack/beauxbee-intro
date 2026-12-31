@@ -3,9 +3,11 @@
    2. Copy an entry below and change the details. Leave out anything you don't have: its tab disappears.
    stats: ["Label", "words"] shows a line of text; ["Label", 85] shows a bar out of 100.
    story and purpose: one string per paragraph. With no story, the page says it is coming soon.
+   still: true shows one portrait (000.webp, frames: 1) in an arch until the turntable is ready.
+   bust: true is for a turntable framed from the waist up (768 x 470 frames).
    arriving: how many unlit arches to show for figures still to come. */
 window.GALLERY = {
-  arriving: 3,
+  arriving: 2,
   figures: [
     {
       folder: "elion", frames: 96,
@@ -35,6 +37,35 @@ window.GALLERY = {
       ],
       strengths: ["Exceptional physical strength", "Combat discipline", "Strategic thinker", "Natural leadership", "Protective instinct", "High integrity", "Calm under pressure", "High accountability", "Inspires loyalty"],
       weaknesses: ["Burdened by responsibility", "Reluctant to trust easily", "Overthinks consequences", "Does not tolerate betrayal", "Keeps emotions guarded", "High personal standards", "Struggles with delegation", "Rarely asks for help", "Carries others’ burdens"]
+    },
+    {
+      folder: "aelion", frames: 96, bust: true,
+      first: "Aelion", last: "Theros", role: "The Luminous Vanguard",
+      quote: "Power in form, harmony in purpose.",
+      story: [
+        "Aelion Theros is a lightforged warrior bound to maintain the balance between order and chaos across the higher realms.",
+        "A master of disciplined power and controlled force, he leads from the front, uniting strength, protection, and a deeper commitment to universal harmony."
+      ],
+      purpose: [
+        "Maintain the balance between realms, defend the innocent, and lead in the protection of higher worlds against encroaching chaos.",
+        "Aelion Theros represents the union of strength, discipline, and higher purpose."
+      ],
+      titles: ["Celestial Defender", "Energy Warden", "Battle Strategist", "Realm Stabilizer", "Lightforged", "Vanguard Commander"],
+      stats: [
+        ["Born", "October 18, 1991 (34), Libra"],
+        ["Height", "6′2″ / 188 cm"],
+        ["Weight", "225 lb / 102 kg, 7–10% body fat"],
+        ["Build", "Heroic, muscular"],
+        ["Heritage", "Mixed European heritage"],
+        ["Faction", "Celestial Vanguard"],
+        ["Class", "Lightforged Warrior"],
+        ["Alignment", "Lawful good"],
+        ["Domain", "Protection, balance, realm defense"],
+        ["Voice", "Commanding, measured, compassionate"],
+        ["Carries", "Lightforged Spear, Vanguard Emblem, Battle Gauntlets, Ceremonial Girdle, Wing Core"]
+      ],
+      strengths: ["Exceptional physical power", "Combat mastery", "Strategic leadership", "High endurance", "Protective instinct", "Energy channeling", "Moral integrity", "Inspires allied loyalty"],
+      weaknesses: ["Heavy sense of duty", "Difficulty with personal rest", "Vulnerable to betrayal", "Struggles to delegate", "Emotionally guarded", "Prioritizes others over self", "Risks overextension"]
     }
   ]
 };
