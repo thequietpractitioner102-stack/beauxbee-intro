@@ -189,6 +189,33 @@ window.GALLERY = {
       weaknesses: ["Trusts few people", "Carries operational trauma", "Tendency toward isolation", "High-risk decision making", "Reluctant to ask for help", "Vulnerable to emotional bonds", "Potential system dependencies", "Conflict with authority"]
     },
     {
+      folder: "darien", frames: 96, scale: 1.12, lower: 6,
+      thumb: "transform:scale(3);transform-origin:49% 21%",
+      first: "Darien", last: "Nox", role: "The Golden Songweaver",
+      quote: "Through stillness, beauty speaks.",
+      story: [
+        "In his library form, Darien Nox embodies contemplation, creative discipline, and the sacred craft of composition.",
+        "Surrounded by knowledge, music, and beauty, he draws inspiration from the past to create works that elevate the present and influence the future."
+      ],
+      purpose: ["Study, compose, and preserve the artistic and cultural knowledge that inspires, refines, and uplifts higher and mortal realms."],
+      titles: ["Composer", "Virtuoso", "Cultural Patron", "Aesthetic Custodian", "Muse Keeper", "Harmonic Alchemist"],
+      stats: [
+        ["Born", "April 2, 1992 (34), Aries"],
+        ["Height", "6′2″ / 188 cm"],
+        ["Weight", "210 lb / 95 kg, 7–10% body fat"],
+        ["Build", "Athletic, classic"],
+        ["Heritage", "European"],
+        ["Faction", "Celestial Courts"],
+        ["Class", "Composer, Scholar"],
+        ["Alignment", "Neutral good"],
+        ["Domain", "Music, knowledge, art, preservation"],
+        ["Voice", "Measured, resonant, thoughtful, expressive"],
+        ["Studio", "Grand Piano, Rare Volumes, Manuscripts, Astrolabe, Candlestick"]
+      ],
+      strengths: ["Deep focus and discipline", "Exceptional musical craft", "Broad cultural knowledge", "Creative vision", "Emotional depth", "Refined aesthetic sense", "Inspires long-term loyalty", "Integrates art and intellect"],
+      weaknesses: ["Prone to melancholy", "Withdraws when overwhelmed", "Perfectionistic tendencies", "Emotionally guarded", "Slow to forgive betrayal", "May isolate himself", "Difficulty delegating", "Neglects personal rest"]
+    },
+    {
       // Working title: no dossier yet. Add role, quote, story and stats when they are ready.
       folder: "peacock", frames: 96,
       first: "Peacock", last: "Dancer", role: "",
