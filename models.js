@@ -4,7 +4,9 @@
    stats: ["Label", "words"] shows a line of text; ["Label", 85] shows a bar out of 100.
    story and purpose: one string per paragraph. With no story, the page says it is coming soon.
    still: true shows one portrait (000.webp, frames: 1) in an arch until the turntable is ready.
-   bust: true is for a turntable framed from the waist up (768 x 470 frames).
+   bust: true is for a turntable framed from the waist up (768 x 478 frames).
+   scale: enlarges a figure that stands small in its frames, e.g. 1.13.
+   v: raise this number whenever you replace a figure's frames, so visitors get the new ones.
    arriving: how many unlit arches to show for figures still to come. */
 window.GALLERY = {
   arriving: 2,
@@ -39,7 +41,8 @@ window.GALLERY = {
       weaknesses: ["Burdened by responsibility", "Reluctant to trust easily", "Overthinks consequences", "Does not tolerate betrayal", "Keeps emotions guarded", "High personal standards", "Struggles with delegation", "Rarely asks for help", "Carries others’ burdens"]
     },
     {
-      folder: "aelion", frames: 96, bust: true,
+      folder: "aelion", frames: 96, scale: 1.13, v: 3,
+      thumb: "transform:scale(2.9);transform-origin:53% 31%",
       first: "Aelion", last: "Theros", role: "The Luminous Vanguard",
       quote: "Power in form, harmony in purpose.",
       story: [
@@ -52,7 +55,7 @@ window.GALLERY = {
       ],
       titles: ["Celestial Defender", "Energy Warden", "Battle Strategist", "Realm Stabilizer", "Lightforged", "Vanguard Commander"],
       stats: [
-        ["Born", "October 18, 1991 (34), Libra"],
+        ["Born", "October 18, 1991 (35), Libra"],
         ["Height", "6′2″ / 188 cm"],
         ["Weight", "225 lb / 102 kg, 7–10% body fat"],
         ["Build", "Heroic, muscular"],
