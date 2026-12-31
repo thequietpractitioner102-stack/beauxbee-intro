@@ -6,6 +6,7 @@
    still: true shows one portrait (000.webp, frames: 1) in an arch until the turntable is ready.
    bust: true is for a turntable framed from the waist up (768 x 478 frames).
    scale: enlarges a figure that stands small in its frames, e.g. 1.13.
+   lower: moves a figure down onto the dial, in percent.
    v: raise this number whenever you replace a figure's frames, so visitors get the new ones.
    arriving: how many unlit arches to show for figures still to come. */
 window.GALLERY = {
@@ -128,6 +129,64 @@ window.GALLERY = {
       ],
       strengths: ["Exceptional physical strength", "Elite combat skill", "Strategic thinker", "Natural leadership", "Ruthless precision", "Unshakable integrity", "Protective instinct", "Calm under pressure", "High accountability", "Inspires absolute loyalty"],
       weaknesses: ["Burdened by responsibility", "Reluctant to trust easily", "Overthinks consequences", "Does not tolerate betrayal", "Keeps emotions guarded", "High personal standards", "Struggles with delegation", "Rarely asks for help", "Can be overly demanding", "Carries others’ burdens"]
+    },
+    {
+      folder: "lucien", frames: 96,
+      first: "Lucien", last: "Valmont", role: "The Sky Captain",
+      quote: "Honor protects. Compassion leads.",
+      story: [
+        "Lucien Valmont is a royal sky captain of the Celestial Legions, a warrior of order and compassion. Trained in both strategy and statecraft, he defends the higher realms while fostering alliance and peace among worlds.",
+        "A leader by example, Lucien embodies the union of strength, compassion, and duty to protect all life."
+      ],
+      purpose: [
+        "Defend the higher realms, maintain order among allied powers, and lead with honor, strategy, and compassion.",
+        "Lucien Valmont is the disciplined heart of the Celestial Legions, uniting power, honor, and compassion. He represents protective leadership, strategic wisdom, and the belief that strength becomes greater when it serves others."
+      ],
+      titles: ["Celestial Officer", "Sky Captain", "Realm Defender", "Diplomatic Envoy", "Order Keeper", "Protector of the Innocent"],
+      stats: [
+        ["Born", "August 27, 1994 (32), Virgo"],
+        ["Height", "6′2″ / 188 cm"],
+        ["Weight", "205 lb / 93 kg, 7–10% body fat"],
+        ["Build", "Athletic, lean"],
+        ["Heritage", "European, French lineage"],
+        ["Faction", "Celestial Legions"],
+        ["Alignment", "Lawful good"],
+        ["Domain", "Order, protection, alliance, stewardship"],
+        ["Voice", "Calm, authoritative, empathetic, noble"],
+        ["Carries", "Ceremonial Saber, Sky Legion Insignia, Command Medallion, Aiguillette, Captain’s Cloak"]
+      ],
+      strengths: ["Leadership and strategy", "Physical strength and stamina", "High moral integrity", "Diplomatic skill", "Courage under pressure", "Loyalty and protectiveness", "Inspires trust and unity", "Balanced judgment"],
+      weaknesses: ["Strong sense of duty", "Tendency to self-sacrifice", "Difficulty saying no", "Vulnerable to emotional ties", "High personal expectations", "Reluctant to delegate", "Risk of overextension", "Carries others’ burdens"]
+    },
+    {
+      folder: "jin", frames: 96, scale: 1.24, lower: 12.5,
+      thumb: "transform:scale(2.9);transform-origin:49% 19%",
+      first: "Jin", last: "Kairo", role: "The Neon Wing Operative",
+      quote: "Technology extends human potential, not humanity.",
+      story: [
+        "Jin Kairo is a highly skilled augmented operative in a near-future world of corporate power and neon imperium.",
+        "Part human, part machine, he uses advanced augmentation and tactical precision to retrieve valuable assets, expose corruption, and protect those still caught in the system."
+      ],
+      purpose: [
+        "Execute high-risk operations to recover critical assets, neutralize threats, and protect vulnerable targets in a corporate-dominated future.",
+        "Jin Kairo combines elite training with advanced augmentation, making him a versatile operative in a technologically dominated world. He embodies human resilience, precision, and a personal code that prioritizes people over profit."
+      ],
+      titles: ["Augmented Operative", "Urban Strategist", "Extraction Specialist", "Tech Interface", "Asset Recovery Lead", "Independent Contractor"],
+      stats: [
+        ["Born", "June 14, 1993 (33), Gemini"],
+        ["Height", "6′0″ / 183 cm"],
+        ["Weight", "198 lb / 90 kg, 6–9% body fat"],
+        ["Build", "Athletic, muscular"],
+        ["Heritage", "East Asian, mixed"],
+        ["Faction", "Independent"],
+        ["Class", "Augmented Operative"],
+        ["Alignment", "Neutral good"],
+        ["Domain", "Infiltration, recovery, cyber ops, protection"],
+        ["Voice", "Direct, focused, controlled, dry wit"],
+        ["Carries", "Tactical Sidearm, Recon Drone, Ops Brace, Extraction Kit, Neural Visor"]
+      ],
+      strengths: ["Elite physical conditioning", "Cybernetic augmentation", "Tactical intelligence", "Rapid adaptation", "High pain tolerance", "Operational discipline", "Resourceful and efficient", "Loyal once committed"],
+      weaknesses: ["Trusts few people", "Carries operational trauma", "Tendency toward isolation", "High-risk decision making", "Reluctant to ask for help", "Vulnerable to emotional bonds", "Potential system dependencies", "Conflict with authority"]
     },
     {
       // Working title: no dossier yet. Add role, quote, story and stats when they are ready.

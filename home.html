@@ -72,7 +72,8 @@ dd meter::-webkit-meter-optimum-value{background:var(--gold)}dd meter::-moz-mete
 button.arch{border-color:var(--gold);background:radial-gradient(circle at 50% 40%,#5b4a2b,#1b1a1c 75%)}
 button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(217,184,119,.45)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(2.1);transform-origin:50% 8%;display:block}
-@media(max-width:1240px) and (min-width:901px){.arches p{display:none}.arches ul{gap:.35rem}.arch{width:36px;height:58px}}
+@media(max-width:1840px) and (min-width:901px){.arches p{display:none}.arches ul{gap:.35rem}.arch{width:36px;height:58px}}
+@media(max-width:1200px) and (min-width:901px) and (min-aspect-ratio:11/10){.arches{bottom:auto;top:clamp(.8rem,2.4vh,1.6rem)}}
 .motion{position:absolute;z-index:4;left:clamp(.6rem,2.4vw,2rem);bottom:clamp(.8rem,2.6vh,1.7rem);width:44px;height:44px;display:grid;place-items:center;opacity:.75}
 .motion:hover{opacity:1}.motion svg{width:16px;fill:var(--cream)}
 .motion .play,.held .motion .pause{display:none}.held .motion .play{display:block}
@@ -112,7 +113,7 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
   <section class="story" aria-label="Story"><div id="tale"></div></section>
   <button type="button" class="motion" id="motion" aria-label="Stop turning"><svg class="pause" viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
 </main>
-<script src="models.js?v=7"></script>
+<script src="models.js?v=8"></script>
 <script>
 (() => {
   const $=s=>document.querySelector(s), G=window.GALLERY, stage=$('#stage'), cv=$('#figure'), c=cv.getContext('2d');
@@ -146,7 +147,7 @@ button.arch[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(21
     box.replaceChildren(bar,...some.map(x=>x[1])); if(some.length)show(0);
   }
   function pick(i){
-    fig=G.figures[i]; angle=0; speed=0; stage.classList.toggle('still',!!fig.still); stage.classList.toggle('bust',!!fig.bust); cv.height=fig.bust?478:1152; cv.style.transformOrigin='50% 94%'; cv.style.transform=fig.scale?`scale(${fig.scale})`:''; document.body.classList.toggle('resting',!!fig.still); stage.tabIndex=fig.still?-1:0;
+    fig=G.figures[i]; angle=0; speed=0; stage.classList.toggle('still',!!fig.still); stage.classList.toggle('bust',!!fig.bust); cv.height=fig.bust?478:1152; cv.style.transformOrigin='50% 94%'; cv.style.transform=fig.scale?`translateY(${fig.lower||0}%) scale(${fig.scale})`:''; document.body.classList.toggle('resting',!!fig.still); stage.tabIndex=fig.still?-1:0;
     stage.setAttribute('role',fig.still?'img':'slider'); $('#hint').textContent=fig.still?'Turntable coming soon':'Drag to turn'; stage.classList.add('swap');
     $('#name .a').textContent=fig.first; $('#name .b').textContent=fig.last; $('#role').textContent=fig.role;
     tabs('#facts',[['Profile',facts(fig.stats)],['Strengths',list(fig.strengths)],['Weaknesses',list(fig.weaknesses)]]);
