@@ -246,6 +246,37 @@ window.GALLERY = {
       weaknesses: ["Overprotective tendencies", "Difficulty letting go of control", "Suppresses vulnerability", "Prone to work overload", "Slow to trust new people", "May use intimidation", "Risk of emotional isolation", "Tension between duty and desire"]
     },
     {
+      folder: "varyn", frames: 96, scale: 1.05, lower: 5.5,
+      thumb: "transform:scale(3);transform-origin:49.5% 17%",
+      first: "Elion", last: "Varyn", role: "The Amber Fae",
+      quote: "Nature’s desire, refined and wild.",
+      story: [
+        "Elion Varyn is an Amber Fae, a guardian of natural vitality, beauty, and desire.",
+        "A being of wild elegance and grounded strength, he bridges the refined courts and the untamed realms.",
+        "He embodies the harmony of pleasure and protection, celebrating the power of life and attraction."
+      ],
+      purpose: [
+        "Nurture vitality, protect natural balance, and cultivate beauty, pleasure, and connection between the mortal and fae realms.",
+        "Elion Varyn embodies the union of natural vitality, sensual beauty, and fae resilience: freedom, attraction, and the restorative power of nature."
+      ],
+      titles: ["Fae Warden", "Nature’s Conduit", "Sensual Guardian", "Beauty Exemplar", "Vitality Keeper", "Realm Liaison"],
+      stats: [
+        ["Born", "May 28, 1992 (34), Gemini"],
+        ["Height", "6′2″ / 188 cm"],
+        ["Weight", "205 lb / 93 kg, 7–10% body fat"],
+        ["Build", "Athletic, toned"],
+        ["Heritage", "Western European, mixed"],
+        ["Faction", "Fae Courts"],
+        ["Class", "Fae Warden"],
+        ["Alignment", "Neutral good"],
+        ["Domain", "Nature, vitality, sensuality, harmony"],
+        ["Voice", "Warm, lyrical, playful, commanding"],
+        ["Carries", "Leather Harness, Leather Bracers, Nature Talisman, Amber Wing Insignia"]
+      ],
+      strengths: ["Athletic strength and agility", "Heightened senses", "Charisma and allure", "Connection to nature", "Adaptive and resourceful", "Emotional intelligence", "Persuasive and diplomatic", "Passionate and engaging"],
+      weaknesses: ["Prone to temptation", "Easily distracted by pleasure", "Emotionally intense", "Difficulty with restraint", "Trusts too readily", "Vulnerable to betrayal", "May avoid hard duty", "Conflict between desire and obligation"]
+    },
+    {
       // Working title: no dossier yet. Add role, quote, story and stats when they are ready.
       folder: "peacock", frames: 96,
       first: "Peacock", last: "Dancer", role: "",
